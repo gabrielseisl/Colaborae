@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#12345a">
+  <meta name="description" content="Colaboraê — pequenas ações, grande impacto.">
+  <title>Entrar | Colaboraê</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/config.js" defer></script>
+  <script src="js/auth.js" defer></script>
+</head>
+<body class="auth-page">
+  <main class="auth-shell">
+    <aside class="brand-panel">
+      <a class="brand" href="index.html" aria-label="Colaboraê - início">
+        <span class="brand-mark" aria-hidden="true">cê</span>
+        <span>Colaboraê</span>
+      </a>
+      <div class="brand-message">
+        <span class="eyebrow">JUNTOS FAZEMOS A DIFERENÇA</span>
+        <h1>Pequenas ações,<br><em>grande impacto.</em></h1>
+        <p>Uma comunidade onde pedir ajuda e oferecer apoio ficam mais perto.</p>
+        <div class="illustration" aria-hidden="true">
+          <div class="sun"></div><div class="bubble bubble-one">♡</div><div class="bubble bubble-two">✦</div>
+          <div class="person person-left"><i></i><b></b></div>
+          <div class="person person-right"><i></i><b></b></div>
+          <div class="heart">♥</div>
+          <div class="ground"></div>
+        </div>
+      </div>
+      <p class="brand-footer">Conectar pessoas. Multiplicar cuidado.</p>
+    </aside>
+
+    <section class="form-panel" aria-label="Acesso à plataforma">
+      <div class="mobile-brand brand">
+        <span class="brand-mark" aria-hidden="true">cê</span><span>Colaboraê</span>
+      </div>
+      <div class="form-wrap">
+        <div class="welcome">
+          <span class="eyebrow">BEM-VINDO(A) À COMUNIDADE</span>
+          <h2>Faça parte dessa corrente do bem</h2>
+          <p>Entre na sua conta ou crie seu cadastro gratuitamente.</p>
+        </div>
+
+        <div class="tabs" role="tablist" aria-label="Tipo de acesso">
+          <button class="tab is-active" id="tab-login" type="button" role="tab" aria-selected="true" aria-controls="panel-login">Entrar</button>
+          <button class="tab" id="tab-register" type="button" role="tab" aria-selected="false" aria-controls="panel-register">Cadastrar</button>
+        </div>
+
+        <div id="feedback" class="feedback" role="status" aria-live="polite" hidden></div>
+
+        <section id="panel-login" class="tab-panel" role="tabpanel" aria-labelledby="tab-login">
+          <form id="login-form" novalidate>
+            <label for="login-email">E-mail</label>
+            <input id="login-email" name="email" type="email" autocomplete="email" placeholder="voce@exemplo.com" maxlength="120" required>
+            <label for="login-password">Senha</label>
+            <div class="password-field">
+              <input id="login-password" name="senha" type="password" autocomplete="current-password" placeholder="Digite sua senha" maxlength="72" required>
+              <button class="toggle-password" type="button" data-toggle="login-password" aria-label="Mostrar senha">Mostrar</button>
+            </div>
+            <button class="primary-button" type="submit"><span>Entrar na plataforma</span><span aria-hidden="true">→</span></button>
+          </form>
+        </section>
+
+        <section id="panel-register" class="tab-panel" role="tabpanel" aria-labelledby="tab-register" hidden>
+          <form id="register-form" novalidate>
+            <label for="register-name">Nome completo</label>
+            <input id="register-name" name="nome" type="text" autocomplete="name" placeholder="Como podemos te chamar?" minlength="3" maxlength="100" required>
+            <label for="register-email">E-mail</label>
+            <input id="register-email" name="email" type="email" autocomplete="email" placeholder="voce@exemplo.com" maxlength="120" required>
+            <div class="field-row">
+              <div>
+                <label for="register-cpf">CPF</label>
+                <input id="register-cpf" name="cpf" type="text" inputmode="numeric" autocomplete="off" placeholder="000.000.000-00" maxlength="14" required>
+              </div>
+              <div>
+                <label for="register-phone">Telefone <span class="optional">(opcional)</span></label>
+                <input id="register-phone" name="telefone" type="tel" autocomplete="tel" placeholder="(00) 00000-0000" maxlength="20">
+              </div>
+            </div>
+            <label for="register-password">Senha</label>
+            <div class="password-field">
+              <input id="register-password" name="senha" type="password" autocomplete="new-password" placeholder="Mínimo de 8 caracteres" minlength="8" maxlength="72" required>
+              <button class="toggle-password" type="button" data-toggle="register-password" aria-label="Mostrar senha">Mostrar</button>
+            </div>
+            <p class="field-hint">Use pelo menos 8 caracteres, com letras e números.</p>
+            <button class="primary-button" type="submit"><span>Criar minha conta</span><span aria-hidden="true">→</span></button>
+          </form>
+        </section>
+        <p class="form-note">Ao continuar, você passa a fazer parte da comunidade Colaboraê.</p>
+      </div>
+      <footer class="form-footer">© <span id="current-year"></span> Colaboraê. Feito para conectar pessoas.</footer>
+    </section>
+  </main>
+</body>
+</html>
