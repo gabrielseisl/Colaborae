@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#12345a">
+  <meta name="description" content="Compartilhe um pedido de ajuda com a comunidade Colaboraê.">
+  <title>Publicar pedido | Colaboraê</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/publicar-pedido.css">
+  <script src="../js/config.js" defer></script>
+  <script src="../js/publicar-pedido.js" defer></script>
+</head>
+<body>
+  <main class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="mural.html"><span class="brand-mark">cê</span><span>Colaboraê</span></a>
+      <a class="back-link" href="mural.html">← Voltar ao mural</a>
+    </header>
+
+    <section class="content">
+      <div class="intro">
+        <span class="eyebrow">SUA COMUNIDADE PODE AJUDAR</span>
+        <h1>Compartilhe o que você precisa.</h1>
+        <p>Conte um pouco sobre a ajuda que procura. Seu pedido será analisado pela equipe antes de aparecer no mural.</p>
+      </div>
+
+      <form id="request-form" class="form-card" novalidate>
+        <div id="feedback" class="feedback" role="status" aria-live="polite" hidden></div>
+
+        <div class="field">
+          <label for="titulo">Título do pedido</label>
+          <input id="titulo" name="titulo" type="text" minlength="5" maxlength="150" required
+                 placeholder="Ex.: Preciso de ajuda com material escolar">
+          <small>Use um título claro, entre 5 e 150 caracteres.</small>
+        </div>
+
+        <div class="field">
+          <label for="id_categoria">Categoria</label>
+          <select id="id_categoria" name="id_categoria" required>
+            <option value="">Carregando categorias...</option>
+          </select>
+          <small>Escolha o tema que melhor representa seu pedido.</small>
+        </div>
+
+        <div class="field">
+          <div class="label-line">
+            <label for="descricao">Descreva sua necessidade</label>
+            <span id="description-count">0/2000</span>
+          </div>
+          <textarea id="descricao" name="descricao" minlength="10" maxlength="2000" rows="7" required
+                    placeholder="Explique o que está acontecendo e que tipo de ajuda seria útil..."></textarea>
+          <small>Escreva pelo menos 10 caracteres. Evite incluir dados pessoais sensíveis.</small>
+        </div>
+
+        <div class="notice">
+          <strong>Como funciona?</strong>
+          <p>Ao enviar, seu pedido ficará com status <b>pendente</b>. Ele só será exibido no mural depois da aprovação da moderação.</p>
+        </div>
+
+        <div class="form-actions">
+          <a class="secondary-button" href="mural.html">Cancelar</a>
+          <button class="primary-button" id="submit-button" type="submit">Enviar para análise</button>
+        </div>
+      </form>
+
+      <section id="success-panel" class="success-card" hidden>
+        <div class="success-icon" aria-hidden="true">✓</div>
+        <h2>Pedido enviado!</h2>
+        <p>Seu pedido foi registrado e está aguardando análise da moderação. Ele ainda não aparece no mural público.</p>
+        <a class="primary-button" href="mural.html">Voltar ao mural</a>
+      </section>
+
+      <footer>Colaboraê · Conectar pessoas. Multiplicar cuidado.</footer>
+    </section>
+  </main>
+</body>
+</html>
