@@ -4,9 +4,9 @@ from sqlalchemy import text
 from sqlalchemy.orm import Session
 
 from .database import get_db
-from .routers import auth, categorias, pedidos
+from .routers import auth, categorias, interesses, mensagens, pedidos, respostas
 
-app = FastAPI(title="Colaboraê API", version="0.4.0")
+app = FastAPI(title="Colaboraê API", version="0.6.0")
 
 app.add_middleware(
     CORSMiddleware,
@@ -18,6 +18,9 @@ app.add_middleware(
 app.include_router(auth.router)
 app.include_router(categorias.router)
 app.include_router(pedidos.router)
+app.include_router(interesses.router)
+app.include_router(respostas.router)
+app.include_router(mensagens.router)
 
 
 @app.get("/")
