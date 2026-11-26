@@ -1,5 +1,5 @@
 
-🤝 Colaboraê
+ Colaboraê
 
 > Plataforma colaborativa que aproxima pessoas que precisam de ajuda de pessoas dispostas a ajudar.
 
