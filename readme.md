@@ -1,82 +1,216 @@
-# Colaboraê
 
-Plataforma que conecta pessoas que precisam de ajuda com pessoas dispostas a ajudar.
+# 🤝 Colaboraê
 
-## Tecnologias
-- Front-end: HTML, CSS e JavaScript
-- Back-end: Python + FastAPI
-- Banco de dados: MySQL
-- Versionamento: Git e GitHub
+> Plataforma colaborativa que aproxima pessoas que precisam de ajuda de pessoas dispostas a ajudar.
 
-## Estrutura
-- `backend/`: API FastAPI
-- `database/`: scripts SQL (`schema.sql` e `seed.sql`)
-- `frontend/`: telas do site
-- `docs/`: documentação do projeto
+O **Colaboraê** permite publicar pedidos de ajuda, encontrar oportunidades de colaboração e manter a comunicação entre participantes em um só lugar.
 
-## Requisitos
+## 📑 Índice
+
+- [Funcionalidades](#-funcionalidades)
+- [Tecnologias](#-tecnologias)
+- [Estrutura do projeto](#-estrutura-do-projeto)
+- [Requisitos](#-requisitos)
+- [Instalação e execução](#-instalação-e-execução)
+- [Criação do administrador](#-criação-do-primeiro-administrador)
+- [API](#-api)
+- [Segurança](#-segurança)
+- [Contribuição](#-contribuição)
+
+## ✨ Funcionalidades
+
+- Cadastro e autenticação de usuários.
+- Mural de pedidos de ajuda.
+- Publicação e gerenciamento de pedidos.
+- Categorias para organizar os pedidos.
+- Demonstração de interesse em pedidos.
+- Respostas e mensagens entre participantes.
+- Denúncias e ferramentas de moderação.
+- Painel administrativo para gerenciamento da plataforma.
+
+## 🛠️ Tecnologias
+
+| Camada | Tecnologia |
+|---|---|
+| Frontend | HTML, CSS e JavaScript |
+| Backend | Python e FastAPI |
+| Banco de dados | MySQL |
+| Autenticação | JWT e bcrypt |
+| Versionamento | Git e GitHub |
+
+## 📁 Estrutura do projeto
+
+```text
+Colaborae/
+├── backend/
+│   ├── app/
+│   ├── scripts/
+│   ├── .env.example
+│   └── requirements.txt
+├── database/
+│   ├── schema.sql
+│   └── seed.sql
+├── frontend/
+│   ├── css/
+│   ├── js/
+│   ├── pages/
+│   └── index.html
+├── docs/
+└── README.md
+```
+
+## 📋 Requisitos
+
+Antes de executar o projeto, instale:
+
 - Python 3.10 ou superior
 - MySQL Server
-- Git (opcional, para desenvolvimento)
+- Git
+- Visual Studio Code (recomendado)
 
-## Configuração do banco
-1. Crie um banco no MySQL:
-   ```sql
-   CREATE DATABASE colaborae CHARACTER SET utf8mb4;
-   ```
-2. Selecione o banco e execute `database/schema.sql`.
-3. Opcionalmente, execute `database/seed.sql` para inserir os perfis e categorias iniciais.
+## 🚀 Instalação e execução
 
-O seed não cria contas de usuário, administrador ou editor.
+### 1. Clonar o repositório
 
-## Como configurar e executar a API (Windows PowerShell)
-```powershell
+```bash
+git clone URL_DO_REPOSITORIO
+cd Colaborae
+```
+
+### 2. Configurar o banco de dados
+
+No MySQL Workbench, execute:
+
+```sql
+CREATE DATABASE colaborae
+CHARACTER SET utf8mb4
+COLLATE utf8mb4_unicode_ci;
+```
+
+Depois, execute o arquivo:
+
+```text
+database/schema.sql
+```
+
+O arquivo `database/seed.sql` pode ser utilizado para inserir os dados iniciais previstos pelo projeto.
+
+### 3. Configurar o backend
+
+Entre na pasta:
+
+```bash
 cd backend
+```
+
+Crie o ambiente virtual:
+
+```bash
 python -m venv venv
+```
+
+Ative no Windows:
+
+```powershell
 .\venv\Scripts\Activate.ps1
+```
+
+Instale as dependências:
+
+```bash
 pip install -r requirements.txt
+```
+
+Crie o arquivo de configuração local:
+
+```powershell
 Copy-Item .env.example .env
 ```
 
-Edite `backend/.env` com os dados do seu MySQL e gere uma chave JWT forte:
-```powershell
-python -c "import secrets; print(secrets.token_hex(32))"
+Configure o arquivo `.env` com os dados do seu banco:
+
+```env
+DB_HOST=localhost
+DB_PORT=3306
+DB_USER=root
+DB_PASSWORD=sua_senha
+DB_NAME=colaborae
+
+JWT_SECRET=sua_chave_secreta
+JWT_EXPIRE_MINUTES=120
+
+CRIAR_CONTAS_BASE=false
 ```
 
-Copie o valor gerado para `JWT_SECRET` no arquivo `.env`. Não compartilhe esse arquivo nem o envie ao Git.
+Gere uma chave JWT segura e exclusiva para seu ambiente.
 
-Inicie a API:
-```powershell
+### 4. Iniciar o backend
+
+Ainda na pasta `backend`, execute:
+
+```bash
 uvicorn app.main:app --reload
 ```
 
-- Saúde da API: http://127.0.0.1:8000/saude
-- Documentação: http://127.0.0.1:8000/docs
+A API estará disponível em:
 
-## Criar o primeiro administrador
-Com a API configurada e o banco preparado, abra outro terminal, entre na pasta `backend`, ative o ambiente virtual e execute:
-```powershell
-python -m scripts.criar_admin
+http://127.0.0.1:8000
+
+Documentação interativa:
+
+http://127.0.0.1:8000/docs
+
+### 5. Iniciar o frontend
+
+Abra um segundo terminal na raiz do projeto:
+
+```bash
+cd frontend
 ```
 
-O script solicita nome, e-mail, CPF e senha no terminal. A senha é armazenada com hash. Não coloque credenciais reais em arquivos versionados.
+Execute:
 
-## Como executar o front-end
-Em outro terminal:
-```powershell
-cd frontend
+```bash
 python -m http.server 5500
 ```
 
-Abra http://127.0.0.1:5500. O endereço da API é configurado em `frontend/js/config.js`.
+Acesse:
 
-## Segurança e publicação
-- Nunca envie `.env`, chaves, senhas, CPFs ou dados reais de usuários ao repositório.
-- O arquivo `backend/.env.example` contém apenas nomes de variáveis e valores de exemplo.
-- Contas administrativas não são criadas automaticamente.
-- Antes de publicar em produção, configure HTTPS, CORS com o domínio real, segredos fortes e um banco de dados seguro.
+http://127.0.0.1:5500
 
-## Telas
-`index.html` (login/cadastro) · `pages/mural.html` · `pages/pedido.html` ·
-`pages/publicar-pedido.html` · `pages/meus-pedidos.html` · `pages/mensagens.html` ·
-`pages/perfil.html` · `pages/moderacao.html` · `pages/administracao.html`
+## 🔐 Criação do primeiro administrador
+
+As contas administrativas não são disponibilizadas publicamente no repositório.
+
+Para criar o primeiro administrador, utilize o script administrativo disponibilizado no backend:
+
+```bash
+python -m scripts.criar_admin
+```
+
+Configure as credenciais localmente e nunca publique senhas ou informações pessoais.
+
+## 🔌 API
+
+O backend utiliza FastAPI para disponibilizar os serviços da plataforma.
+
+A documentação interativa permite visualizar e testar os endpoints:
+
+http://127.0.0.1:8000/docs
+
+## 🛡️ Segurança
+
+Algumas práticas importantes para proteger o projeto:
+
+- Não publicar arquivos `.env`.
+- Não enviar senhas ou tokens ao GitHub.
+- Não versionar a pasta `venv`.
+- Não incluir dados pessoais de usuários em exemplos.
+- Utilizar chaves JWT exclusivas e seguras.
+- Restringir o acesso administrativo.
+- Configurar HTTPS e CORS adequadamente em produção.
+
+## 🤝 Contribuição
+
+Contribuições são bem-vindas!
+
