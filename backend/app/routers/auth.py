@@ -1,11 +1,13 @@
-from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi import APIRouter, Depends, HTTPException, Response, status
 from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from ..database import get_db
 from ..models.usuario import Usuario
-from ..schemas.usuario import TokenResposta, UsuarioCadastro, UsuarioLogin, UsuarioResposta
+from ..schemas.usuario import (
+    PerfilAtualizar, SenhaAlterar, TokenResposta, UsuarioCadastro, UsuarioLogin, UsuarioResposta,
+)
 from ..services import bloqueio
 from ..services.auth_deps import usuario_atual
 from ..services.seguranca import criar_token, hash_senha, verificar_senha
@@ -77,3 +79,35 @@ def login(dados: UsuarioLogin, db: Session = Depends(get_db)):
 @router.get("/me", response_model=UsuarioResposta)
 def meu_perfil(usuario: Usuario = Depends(usuario_atual)):
     return _resposta_usuario(usuario)
+
+
+@router.patch("/me", response_model=UsuarioResposta)
+def atualizar_perfil(
+    dados: PerfilAtualizar,
+    db: Session = Depends(get_db),
+    usuario: Usuario = Depends(usuario_atual),
+):
+    """O próprio usuário altera nome e telefone (e-mail, CPF e perfil não mudam aqui)."""
+    campos = dados.model_dump(exclude_unset=True)
+    if "nome" in campos and campos["nome"] is not None:
+        usuario.nome = campos["nome"]
+    if "telefone" in campos:
+        usuario.telefone = campos["telefone"] or None
+    db.commit()
+    db.refresh(usuario)
+    return _resposta_usuario(usuario)
+
+
+@router.post("/senha", status_code=status.HTTP_204_NO_CONTENT)
+def alterar_senha(
+    dados: SenhaAlterar,
+    db: Session = Depends(get_db),
+    usuario: Usuario = Depends(usuario_atual),
+):
+    if not verificar_senha(dados.senha_atual, usuario.senha):
+        raise HTTPException(status.HTTP_403_FORBIDDEN, "A senha atual está incorreta.")
+    if dados.senha_atual == dados.senha_nova:
+        raise HTTPException(status.HTTP_422_UNPROCESSABLE_ENTITY, "A nova senha deve ser diferente da atual.")
+    usuario.senha = hash_senha(dados.senha_nova)
+    db.commit()
+    return Response(status_code=status.HTTP_204_NO_CONTENT)

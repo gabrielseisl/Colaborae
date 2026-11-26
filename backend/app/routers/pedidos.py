@@ -148,6 +148,32 @@ def listar_pendentes(
     return _listar(db, [Pedido.status == PENDENTE], pagina, limite, [Pedido.data_publicacao.asc(), Pedido.id_pedido.asc()])
 
 
+@router.get("/todos", response_model=PedidoLista)
+def listar_todos(
+    q: str | None = Query(default=None, max_length=100),
+    status_filtro: Literal["pendente", "aberto", "em_andamento", "concluido", "rejeitado", "inativo"] | None
+    = Query(default=None, alias="status"),
+    categoria: int | None = Query(default=None, gt=0),
+    pagina: int = Query(default=1, ge=1),
+    limite: int = Query(default=12, ge=1, le=50),
+    db: Session = Depends(get_db),
+    _=Depends(moderador),
+):
+    """Todos os pedidos, de qualquer status (administrador e editor)."""
+    condicoes = []
+    if q and q.strip():
+        termo = q.strip()
+        condicoes.append(or_(
+            Pedido.titulo.icontains(termo, autoescape=True),
+            Pedido.descricao.icontains(termo, autoescape=True),
+        ))
+    if status_filtro:
+        condicoes.append(Pedido.status == status_filtro)
+    if categoria:
+        condicoes.append(Pedido.id_categoria == categoria)
+    return _listar(db, condicoes, pagina, limite, [Pedido.data_publicacao.desc(), Pedido.id_pedido.desc()])
+
+
 @router.get("/{id_pedido}", response_model=PedidoResposta)
 def obter(id_pedido: int, db: Session = Depends(get_db), usuario: Usuario | None = Depends(usuario_opcional)):
     pedido = _buscar(db, id_pedido)
@@ -200,25 +226,28 @@ def editar(
     db: Session = Depends(get_db),
     usuario: Usuario = Depends(usuario_atual),
 ):
-    """Só o autor edita. Se o pedido já estava no mural (ou rejeitado), volta para análise."""
+    """O autor edita (e o pedido volta para análise se já estava no mural ou rejeitado).
+    Administrador e editor também editam qualquer pedido, sem mudar o status."""
     pedido = _buscar(db, id_pedido)
-    _exigir_autor(pedido, usuario)
+    eh_moderador = usuario.perfil.nome_perfil in MODERADORES
+    if not eh_moderador:
+        _exigir_autor(pedido, usuario)
 
     campos = {k: v for k, v in dados.model_dump(exclude_unset=True).items() if v is not None}
     if not campos:
         raise HTTPException(status.HTTP_422_UNPROCESSABLE_ENTITY, "Informe ao menos um campo para alterar.")
-    if pedido.status not in STATUS_EDITAVEIS:
+    if not eh_moderador and pedido.status not in STATUS_EDITAVEIS:
         raise HTTPException(status.HTTP_409_CONFLICT, f"Pedido com status '{pedido.status}' não pode ser editado.")
 
     if "id_categoria" in campos:
         _exigir_categoria(db, campos["id_categoria"])
-    if "titulo" in campos and _titulo_duplicado(db, usuario.id_usuario, campos["titulo"], ignorar=pedido.id_pedido):
+    if "titulo" in campos and _titulo_duplicado(db, pedido.id_usuario, campos["titulo"], ignorar=pedido.id_pedido):
         raise HTTPException(status.HTTP_409_CONFLICT, "Você já tem um pedido ativo com este título.")
 
     mudou = any(getattr(pedido, campo) != valor for campo, valor in campos.items())
     for campo, valor in campos.items():
         setattr(pedido, campo, valor)
-    if mudou and pedido.status in (ABERTO, REJEITADO):
+    if mudou and not eh_moderador and pedido.status in (ABERTO, REJEITADO):
         pedido.status = PENDENTE  # conteúdo alterado: passa por nova análise
     db.commit()
     db.refresh(pedido)
@@ -256,8 +285,8 @@ def concluir(id_pedido: int, db: Session = Depends(get_db), usuario: Usuario = D
 @router.post("/{id_pedido}/aprovar", response_model=PedidoResposta)
 def aprovar(id_pedido: int, db: Session = Depends(get_db), _=Depends(moderador)):
     pedido = _buscar(db, id_pedido)
-    if pedido.status != PENDENTE:
-        raise HTTPException(status.HTTP_409_CONFLICT, "Só pedidos pendentes podem ser aprovados.")
+    if pedido.status not in (PENDENTE, REJEITADO):
+        raise HTTPException(status.HTTP_409_CONFLICT, "Só pedidos pendentes ou rejeitados podem ser aprovados.")
     pedido.status = ABERTO
     db.commit()
     db.refresh(pedido)
@@ -267,8 +296,8 @@ def aprovar(id_pedido: int, db: Session = Depends(get_db), _=Depends(moderador))
 @router.post("/{id_pedido}/rejeitar", response_model=PedidoResposta)
 def rejeitar(id_pedido: int, db: Session = Depends(get_db), _=Depends(moderador)):
     pedido = _buscar(db, id_pedido)
-    if pedido.status != PENDENTE:
-        raise HTTPException(status.HTTP_409_CONFLICT, "Só pedidos pendentes podem ser rejeitados.")
+    if pedido.status not in (PENDENTE, ABERTO):
+        raise HTTPException(status.HTTP_409_CONFLICT, "Só pedidos pendentes ou abertos podem ser rejeitados.")
     pedido.status = REJEITADO
     db.commit()
     db.refresh(pedido)

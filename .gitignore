@@ -1,12 +1,33 @@
-# Python
+# Ambientes Python
 venv/
+.venv/
+**/venv/
+**/.venv/
 __pycache__/
-*.pyc
+*.py[cod]
 
-# Segredos
+# Segredos e configuracoes locais
 .env
+.env.*
+**/.env
+**/.env.*
+!.env.example
+!**/.env.example
 
-# IDE / SO
+# Bancos locais, backups e logs
+*.sqlite
+*.sqlite3
+*.db
+*.bak
+*.dump
+*.log
+
+# Dependencias e builds
+node_modules/
+dist/
+build/
+
+# IDE e sistema
 .vscode/
 .idea/
 .DS_Store

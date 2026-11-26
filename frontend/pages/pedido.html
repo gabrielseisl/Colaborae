@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#12345a">
+  <title>Pedido | Colaboraê</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/mural.css">
+  <link rel="stylesheet" href="../css/app.css">
+  <script src="../js/config.js" defer></script>
+  <script src="../js/app.js" defer></script>
+  <script src="../js/pedido.js" defer></script>
+</head>
+<body class="mural-page">
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <main class="main-content">
+      <header class="topbar" id="topbar"></header>
+      <div id="conteudo">
+        <div class="page-head">
+          <div><a class="muted" href="mural.html">← Voltar ao mural</a></div>
+        </div>
+        <div class="loading-state" id="carregando"><span class="spinner" aria-hidden="true"></span><span>Carregando pedido...</span></div>
+        <div class="feedback error" id="erro" hidden></div>
+        <div id="pedido-area" hidden></div>
+      </div>
+      <footer class="page-footer">© <span id="ano"></span> Colaboraê · Conectar pessoas. Multiplicar cuidado.</footer>
+    </main>
+  </div>
+  <div class="sidebar-overlay" id="sidebar-overlay" hidden></div>
+</body>
+</html>

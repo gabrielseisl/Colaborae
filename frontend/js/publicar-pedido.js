@@ -5,6 +5,8 @@
   const $ = (id) => document.getElementById(id);
   const form = $("request-form");
   const botaoEnviar = $("submit-button");
+  const idEdicao = Number(new URLSearchParams(location.search).get("id")) || null;
+  const MODERADORES = ["administrador", "editor"];
 
   function obterSessao() {
     const token = localStorage.getItem("colaborae_token");
@@ -19,12 +21,17 @@
     }
   }
 
-  const sessao = obterSessao();
+  let sessao = obterSessao();
 
   function feedback(mensagem, tipo = "info") {
     $("feedback").textContent = mensagem;
     $("feedback").className = `feedback ${tipo}`;
     $("feedback").hidden = false;
+  }
+
+  function linkLogin() {
+    const destino = `publicar-pedido.html${idEdicao ? `?id=${idEdicao}` : ""}`;
+    return `../index.html?next=${encodeURIComponent(destino)}`;
   }
 
   async function requisicao(caminho, opcoes = {}) {
@@ -43,9 +50,18 @@
 
     const corpo = resposta.status === 204 ? null : await resposta.json().catch(() => ({}));
     if (!resposta.ok) {
+      if (resposta.status === 401 && sessao) {
+        localStorage.removeItem("colaborae_token");
+        localStorage.removeItem("colaborae_usuario");
+        location.href = linkLogin();
+      }
       let detalhe = corpo?.detail || "Não foi possível concluir a solicitação.";
-      if (Array.isArray(detalhe)) detalhe = detalhe.map((item) => item.msg || "Campo inválido").join(" ");
-      throw new Error(detalhe);
+      if (Array.isArray(detalhe)) {
+        detalhe = detalhe.map((item) => String(item.msg || "Campo inválido").replace(/^Value error, /, "")).join(" ");
+      }
+      const erro = new Error(detalhe);
+      erro.status = resposta.status;
+      throw erro;
     }
     return corpo;
   }
@@ -69,6 +85,31 @@
     }
   }
 
+  function modoEdicao() {
+    document.title = "Editar pedido | Colaboraê";
+    $("page-title").textContent = "Editar pedido";
+    $("page-intro").textContent = "Atualize as informações do pedido.";
+    botaoEnviar.textContent = "Salvar alterações";
+    $("notice-text").textContent = MODERADORES.includes(sessao.usuario.perfil)
+      ? "Alterações feitas pela moderação não mudam o status do pedido. Se você for o autor, um pedido já publicado volta para análise após a edição."
+      : "Se o pedido já estiver no mural, ele volta para análise depois de editado e só reaparece depois de aprovado.";
+    $("success-link").href = `pedido.html?id=${idEdicao}`;
+    $("success-link").textContent = "Ver pedido";
+  }
+
+  async function carregarPedido() {
+    try {
+      const p = await requisicao(`/pedidos/${idEdicao}`);
+      $("titulo").value = p.titulo;
+      $("descricao").value = p.descricao;
+      $("description-count").textContent = `${p.descricao.length}/2000`;
+      $("id_categoria").value = String(p.categoria.id_categoria);
+    } catch (erro) {
+      form.hidden = true;
+      feedback(erro.status === 404 ? "Pedido não encontrado." : erro.message, "error");
+    }
+  }
+
   $("descricao").addEventListener("input", () => {
     $("description-count").textContent = `${$("descricao").value.length}/2000`;
   });
@@ -78,7 +119,7 @@
     $("feedback").hidden = true;
 
     if (!sessao) {
-      feedback("Sua sessão não foi encontrada. Faça login novamente para publicar um pedido.", "error");
+      feedback("Sua sessão não foi encontrada. Faça login novamente.", "error");
       return;
     }
 
@@ -102,14 +143,21 @@
       return;
     }
 
+    const textoOriginal = botaoEnviar.textContent;
     botaoEnviar.disabled = true;
     botaoEnviar.textContent = "Enviando...";
     try {
-      await requisicao("/pedidos", {
-        method: "POST",
+      const resultado = await requisicao(idEdicao ? `/pedidos/${idEdicao}` : "/pedidos", {
+        method: idEdicao ? "PATCH" : "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ titulo, descricao, id_categoria: idCategoria })
       });
+      if (idEdicao) {
+        $("success-title").textContent = "Pedido atualizado!";
+        $("success-text").textContent = resultado.status === "pendente"
+          ? "As alterações foram salvas e o pedido voltou para análise da moderação."
+          : "As alterações foram salvas.";
+      }
       form.hidden = true;
       $("success-panel").hidden = false;
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -117,7 +165,7 @@
       feedback(erro.message, "error");
     } finally {
       botaoEnviar.disabled = false;
-      botaoEnviar.textContent = "Enviar para análise";
+      botaoEnviar.textContent = textoOriginal;
     }
   });
 
@@ -125,9 +173,13 @@
     form.hidden = true;
     feedback("Para publicar um pedido, entre na sua conta primeiro.", "error");
     const aviso = document.createElement("p");
-    aviso.innerHTML = '<a href="../index.html">Ir para login e cadastro</a>';
+    const link = document.createElement("a");
+    link.href = linkLogin();
+    link.textContent = "Ir para login e cadastro";
+    aviso.appendChild(link);
     $("feedback").appendChild(aviso);
   } else {
-    carregarCategorias();
+    if (idEdicao) modoEdicao();
+    carregarCategorias().then(() => { if (idEdicao) carregarPedido(); });
   }
 })();

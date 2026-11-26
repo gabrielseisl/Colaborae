@@ -4,114 +4,74 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#12345a">
-  <meta name="description" content="Encontre pedidos de ajuda e compartilhe oportunidades de colaboração.">
   <title>Mural | Colaboraê</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/mural.css">
+  <link rel="stylesheet" href="../css/app.css">
   <script src="../js/config.js" defer></script>
+  <script src="../js/app.js" defer></script>
   <script src="../js/mural.js" defer></script>
 </head>
 <body class="mural-page">
   <div class="app-shell">
-    <aside class="sidebar" id="sidebar">
-      <a class="brand" href="mural.html" aria-label="Colaboraê - mural">
-        <span class="brand-mark" aria-hidden="true">cê</span>
-        <span>Colaboraê</span>
-      </a>
-
-      <div class="sidebar-label">MENU PRINCIPAL</div>
-      <nav class="main-nav" aria-label="Navegação principal">
-        <a class="nav-link active" href="mural.html" aria-current="page"><span class="nav-icon">⌂</span>Início</a>
-        <a class="nav-link auth-only" href="meus-pedidos.html" hidden><span class="nav-icon">▤</span>Meus pedidos</a>
-        <a class="nav-link auth-only" href="mensagens.html" hidden><span class="nav-icon">✉</span>Mensagens</a>
-        <a class="nav-link auth-only" href="perfil.html" hidden><span class="nav-icon">○</span>Perfil</a>
-        <a class="nav-link admin-only" href="administracao.html" hidden><span class="nav-icon">⚙</span>Administração</a>
-      </nav>
-
-      <div class="sidebar-bottom">
-        <div class="sidebar-note">
-          <span class="note-icon">♡</span>
-          <strong>Um gesto faz diferença</strong>
-          <p>Pequenas ações podem transformar o dia de alguém.</p>
-        </div>
-        <a class="nav-link" id="login-link" href="../index.html"><span class="nav-icon">↗</span>Entrar</a>
-        <button class="nav-link logout-button" id="logout-button" type="button" hidden><span class="nav-icon">⇥</span>Sair</button>
-      </div>
-    </aside>
-
+    <aside class="sidebar" id="sidebar"></aside>
     <main class="main-content">
-      <header class="topbar">
-        <button class="mobile-menu" id="mobile-menu" type="button" aria-label="Abrir menu" aria-expanded="false">☰</button>
-        <div class="breadcrumb">Colaboraê <span>/</span> <strong>Início</strong></div>
-        <div class="topbar-user">
-          <div class="avatar" id="user-avatar" aria-hidden="true">V</div>
-          <div class="user-meta">
-            <strong id="user-name">Visitante</strong>
-            <span id="user-role">Navegando pelo mural</span>
-          </div>
-        </div>
-      </header>
-
-      <section class="welcome-section">
-        <div>
-          <span class="eyebrow">COMUNIDADE COLABORAÊ</span>
-          <h1 id="welcome-title">Encontre uma forma de ajudar.</h1>
-          <p>Descubra pedidos da comunidade e faça parte de uma corrente de colaboração.</p>
-        </div>
-        <a class="primary-button publish-button" id="publish-button" href="../index.html">＋ Publicar pedido</a>
-      </section>
-
-      <section class="search-panel" aria-label="Buscar pedidos">
-        <form id="search-form" class="search-form">
-          <label class="search-box" for="search-input">
-            <span aria-hidden="true">⌕</span>
-            <input id="search-input" name="q" type="search" maxlength="100" placeholder="Buscar por título ou descrição..." autocomplete="off">
-            <button class="clear-search" id="clear-search" type="button" aria-label="Limpar busca" hidden>×</button>
-          </label>
-          <button class="search-button" type="submit">Buscar</button>
-        </form>
-        <div class="filter-heading">
-          <span>Explore por categoria</span>
-          <span class="filter-hint">Escolha um tema para filtrar</span>
-        </div>
-        <div class="category-list" id="category-list" aria-label="Categorias">
-          <button class="category-chip selected" type="button" data-category="">Todas</button>
-        </div>
-      </section>
-
-      <section class="results-section">
-        <div class="results-heading">
+      <header class="topbar" id="topbar"></header>
+      <div id="conteudo">
+        <section class="welcome-section">
           <div>
-            <h2>Pedidos da comunidade</h2>
-            <p id="results-summary">Carregando pedidos...</p>
+            <span class="eyebrow">COMUNIDADE COLABORAÊ</span>
+            <h1 id="welcome-title">Encontre uma forma de ajudar.</h1>
+            <p>Descubra pedidos da comunidade e faça parte de uma corrente de colaboração.</p>
           </div>
-          <span class="results-count" id="results-count">— pedidos</span>
-        </div>
+          <a class="primary-button publish-button" id="publish-button" href="../index.html">＋ Publicar pedido</a>
+        </section>
 
-        <div class="feedback" id="feedback" role="status" aria-live="polite" hidden></div>
-        <div class="loading-state" id="loading-state">
-          <span class="spinner" aria-hidden="true"></span>
-          <span>Buscando pedidos para você...</span>
-        </div>
-        <div class="request-grid" id="request-grid"></div>
+        <section class="search-panel" aria-label="Buscar pedidos">
+          <form id="search-form" class="search-form">
+            <label class="search-box" for="search-input">
+              <span aria-hidden="true">⌕</span>
+              <input id="search-input" name="q" type="search" maxlength="100" placeholder="Buscar por título ou descrição..." autocomplete="off">
+              <button class="clear-search" id="clear-search" type="button" aria-label="Limpar busca" hidden>×</button>
+            </label>
+            <button class="search-button" type="submit">Buscar</button>
+          </form>
+          <div class="filter-heading">
+            <span>Explore por categoria</span>
+            <span class="filter-hint">Escolha um tema para filtrar</span>
+          </div>
+          <div class="category-list" id="category-list" aria-label="Categorias">
+            <button class="category-chip selected" type="button" data-category="">Todas</button>
+          </div>
+        </section>
 
-        <div class="empty-state" id="empty-state" hidden>
-          <div class="empty-icon">⌕</div>
-          <h3>Nenhum pedido encontrado</h3>
-          <p>Tente mudar a busca ou escolher outra categoria.</p>
-          <button class="secondary-button" id="reset-filters" type="button">Limpar filtros</button>
-        </div>
-
-        <nav class="pagination" id="pagination" aria-label="Paginação" hidden>
-          <button class="page-button" id="previous-page" type="button">← Anterior</button>
-          <span id="page-indicator">Página 1</span>
-          <button class="page-button" id="next-page" type="button">Próxima →</button>
-        </nav>
-      </section>
-
-      <footer class="page-footer">Colaboraê · Conectar pessoas. Multiplicar cuidado.</footer>
+        <section class="results-section">
+          <div class="results-heading">
+            <div>
+              <h2>Pedidos da comunidade</h2>
+              <p id="results-summary">Carregando pedidos...</p>
+            </div>
+            <span class="results-count" id="results-count">— pedidos</span>
+          </div>
+          <div class="feedback" id="feedback" role="status" aria-live="polite" hidden></div>
+          <div class="loading-state" id="loading-state"><span class="spinner" aria-hidden="true"></span><span>Buscando pedidos para você...</span></div>
+          <div class="request-grid" id="request-grid"></div>
+          <div class="empty-state" id="empty-state" hidden>
+            <div class="empty-icon">⌕</div>
+            <h3>Nenhum pedido encontrado</h3>
+            <p>Tente mudar a busca ou escolher outra categoria.</p>
+            <button class="secondary-button" id="reset-filters" type="button">Limpar filtros</button>
+          </div>
+          <nav class="pagination" id="pagination" aria-label="Paginação" hidden>
+            <button class="page-button" id="previous-page" type="button">← Anterior</button>
+            <span id="page-indicator">Página 1</span>
+            <button class="page-button" id="next-page" type="button">Próxima →</button>
+          </nav>
+        </section>
+      </div>
+      <footer class="page-footer">© <span id="ano"></span> Colaboraê · Conectar pessoas. Multiplicar cuidado.</footer>
     </main>
   </div>
   <div class="sidebar-overlay" id="sidebar-overlay" hidden></div>

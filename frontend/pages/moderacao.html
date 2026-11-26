@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#12345a">
+  <title>Moderação | Colaboraê</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/mural.css">
+  <link rel="stylesheet" href="../css/app.css">
+  <script src="../js/config.js" defer></script>
+  <script src="../js/app.js" defer></script>
+  <script src="../js/moderacao.js" defer></script>
+</head>
+<body class="mural-page">
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar"></aside>
+    <main class="main-content">
+      <header class="topbar" id="topbar"></header>
+      <div id="conteudo">
+        <div class="page-head">
+          <div>
+            <span class="eyebrow">EQUIPE COLABORAÊ</span>
+            <h1>Moderação</h1>
+            <p>Revise pedidos, trate denúncias e organize as categorias.</p>
+          </div>
+        </div>
+        <div class="tabs-bar" id="abas" role="tablist">
+          <button class="tab-btn is-active" type="button" data-aba="pendentes">Pedidos pendentes</button>
+          <button class="tab-btn" type="button" data-aba="denuncias">Denúncias</button>
+          <button class="tab-btn" type="button" data-aba="todos">Todos os pedidos</button>
+          <button class="tab-btn" type="button" data-aba="categorias">Categorias</button>
+        </div>
+        <div id="aba-conteudo"></div>
+      </div>
+      <footer class="page-footer">© <span id="ano"></span> Colaboraê · Conectar pessoas. Multiplicar cuidado.</footer>
+    </main>
+  </div>
+  <div class="sidebar-overlay" id="sidebar-overlay" hidden></div>
+</body>
+</html>

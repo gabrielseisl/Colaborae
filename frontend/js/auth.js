@@ -101,10 +101,21 @@
     return corpo;
   }
 
+  // Só aceita destinos internos simples (ex.: pedido.html?id=3), nunca endereços externos.
+  function destinoSeguro() {
+    const proximo = new URLSearchParams(window.location.search).get("next");
+    if (proximo && /^[a-z0-9-]+\.html(\?[A-Za-z0-9_=&%.-]*)?$/i.test(proximo)) return `pages/${proximo}`;
+    return null;
+  }
+
   function redirecionarPorPerfil(usuario) {
-    // As páginas de destino serão criadas nos próximos passos do projeto.
-    if (usuario.perfil === "administrador") {
+    const destino = destinoSeguro();
+    if (destino) {
+      window.location.href = destino;
+    } else if (usuario.perfil === "administrador") {
       window.location.href = "pages/administracao.html";
+    } else if (usuario.perfil === "editor") {
+      window.location.href = "pages/moderacao.html";
     } else {
       window.location.href = "pages/mural.html";
     }

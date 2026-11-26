@@ -23,8 +23,8 @@
     <section class="content">
       <div class="intro">
         <span class="eyebrow">SUA COMUNIDADE PODE AJUDAR</span>
-        <h1>Compartilhe o que você precisa.</h1>
-        <p>Conte um pouco sobre a ajuda que procura. Seu pedido será analisado pela equipe antes de aparecer no mural.</p>
+        <h1 id="page-title">Compartilhe o que você precisa.</h1>
+        <p id="page-intro">Conte um pouco sobre a ajuda que procura. Seu pedido será analisado pela equipe antes de aparecer no mural.</p>
       </div>
 
       <form id="request-form" class="form-card" novalidate>
@@ -55,9 +55,9 @@
           <small>Escreva pelo menos 10 caracteres. Evite incluir dados pessoais sensíveis.</small>
         </div>
 
-        <div class="notice">
+        <div class="notice" id="notice">
           <strong>Como funciona?</strong>
-          <p>Ao enviar, seu pedido ficará com status <b>pendente</b>. Ele só será exibido no mural depois da aprovação da moderação.</p>
+          <p id="notice-text">Ao enviar, seu pedido ficará com status <b>pendente</b>. Ele só será exibido no mural depois da aprovação da moderação.</p>
         </div>
 
         <div class="form-actions">
@@ -68,9 +68,9 @@
 
       <section id="success-panel" class="success-card" hidden>
         <div class="success-icon" aria-hidden="true">✓</div>
-        <h2>Pedido enviado!</h2>
-        <p>Seu pedido foi registrado e está aguardando análise da moderação. Ele ainda não aparece no mural público.</p>
-        <a class="primary-button" href="mural.html">Voltar ao mural</a>
+        <h2 id="success-title">Pedido enviado!</h2>
+        <p id="success-text">Seu pedido foi registrado e está aguardando análise da moderação. Ele ainda não aparece no mural público.</p>
+        <a class="primary-button" id="success-link" href="mural.html">Voltar ao mural</a>
       </section>
 
       <footer>Colaboraê · Conectar pessoas. Multiplicar cuidado.</footer>

@@ -1,16 +1,38 @@
+import logging
+from contextlib import asynccontextmanager
+
 from fastapi import Depends, FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy import text
 from sqlalchemy.orm import Session
 
-from .database import get_db
+from . import models  # noqa: F401  (registra todas as tabelas)
+from .config import settings
+from .database import Base, SessionLocal, engine, get_db
 from .routers import admin, auth, categorias, denuncias, interesses, mensagens, pedidos, respostas
+from .services.contas_base import garantir_dados_base
 
-app = FastAPI(title="Colaboraê API", version="0.7.0")
+log = logging.getLogger("colaborae")
+
+
+@asynccontextmanager
+async def lifespan(_: FastAPI):
+    if settings.JWT_SECRET_PADRAO:
+        log.error("JWT_SECRET não definido no .env. Configure uma chave forte antes de autenticar usuários.")
+    try:
+        Base.metadata.create_all(engine)  # só cria o que faltar; não mexe em tabelas existentes
+        with SessionLocal() as db:
+            garantir_dados_base(db)
+    except Exception as erro:  # a API sobe mesmo assim; /saude mostra o problema
+        log.error("Não foi possível preparar o banco: %s", erro)
+    yield
+
+
+app = FastAPI(title="Colaboraê API", version="0.8.0", lifespan=lifespan)
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],  # em produção, trocar pelo endereço do front
+    allow_origins=settings.CORS_ORIGINS,  # em produção, trocar pelo endereço do front
     allow_methods=["*"],
     allow_headers=["*"],
 )
