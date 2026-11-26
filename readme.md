@@ -1,11 +1,11 @@
 
-# 🤝 Colaboraê
+🤝 Colaboraê
 
 > Plataforma colaborativa que aproxima pessoas que precisam de ajuda de pessoas dispostas a ajudar.
 
 O **Colaboraê** permite publicar pedidos de ajuda, encontrar oportunidades de colaboração e manter a comunicação entre participantes em um só lugar.
 
-## 📑 Índice
+##  Índice
 
 - [Funcionalidades](#-funcionalidades)
 - [Tecnologias](#-tecnologias)
@@ -17,7 +17,7 @@ O **Colaboraê** permite publicar pedidos de ajuda, encontrar oportunidades de c
 - [Segurança](#-segurança)
 - [Contribuição](#-contribuição)
 
-## ✨ Funcionalidades
+##  Funcionalidades
 
 - Cadastro e autenticação de usuários.
 - Mural de pedidos de ajuda.
@@ -28,7 +28,7 @@ O **Colaboraê** permite publicar pedidos de ajuda, encontrar oportunidades de c
 - Denúncias e ferramentas de moderação.
 - Painel administrativo para gerenciamento da plataforma.
 
-## 🛠️ Tecnologias
+##  Tecnologias
 
 | Camada | Tecnologia |
 |---|---|
@@ -38,7 +38,7 @@ O **Colaboraê** permite publicar pedidos de ajuda, encontrar oportunidades de c
 | Autenticação | JWT e bcrypt |
 | Versionamento | Git e GitHub |
 
-## 📁 Estrutura do projeto
+##  Estrutura do projeto
 
 ```text
 Colaborae/
@@ -59,7 +59,7 @@ Colaborae/
 └── README.md
 ```
 
-## 📋 Requisitos
+##  Requisitos
 
 Antes de executar o projeto, instale:
 
@@ -68,7 +68,7 @@ Antes de executar o projeto, instale:
 - Git
 - Visual Studio Code (recomendado)
 
-## 🚀 Instalação e execução
+##  Instalação e execução
 
 ### 1. Clonar o repositório
 
@@ -178,7 +178,7 @@ Acesse:
 
 http://127.0.0.1:5500
 
-## 🔐 Criação do primeiro administrador
+##  Criação do primeiro administrador
 
 As contas administrativas não são disponibilizadas publicamente no repositório.
 
@@ -190,7 +190,7 @@ python -m scripts.criar_admin
 
 Configure as credenciais localmente e nunca publique senhas ou informações pessoais.
 
-## 🔌 API
+##  API
 
 O backend utiliza FastAPI para disponibilizar os serviços da plataforma.
 
@@ -198,7 +198,7 @@ A documentação interativa permite visualizar e testar os endpoints:
 
 http://127.0.0.1:8000/docs
 
-## 🛡️ Segurança
+##  Segurança
 
 Algumas práticas importantes para proteger o projeto:
 
@@ -210,7 +210,7 @@ Algumas práticas importantes para proteger o projeto:
 - Restringir o acesso administrativo.
 - Configurar HTTPS e CORS adequadamente em produção.
 
-## 🤝 Contribuição
+##  Contribuição
 
 Contribuições são bem-vindas!
 
